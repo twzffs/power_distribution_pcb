@@ -1,0 +1,3 @@
+(fp_lib_table
+  (lib (name "power_distribution")(type KiCad)(uri "${KIPRJMOD}/footprint/power_distribution.pretty")(options "")(descr "Custom power connector footprints"))
+)

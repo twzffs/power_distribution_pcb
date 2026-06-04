@@ -1,0 +1,100 @@
+(footprint "XT60_Male"
+  (version 20240108)
+  (generator "pcbnew")
+  (layer "F.Cu")
+  (descr "XT60 Male PCB mount power connector, 2-pin, 8mm pitch")
+  (tags "XT60 power connector")
+  (property "Reference" "REF**"
+    (at 0 -6 0)
+    (layer "F.Silkscreen")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Value" "XT60_Male"
+    (at 0 6 0)
+    (layer "F.Fab")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Footprint" ""
+    (at 0 0 0)
+    (unlocked)
+    (layer "F.Fab")
+    (hide)
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Datasheet" ""
+    (at 0 0 0)
+    (unlocked)
+    (layer "F.Fab")
+    (hide)
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (attr through_hole)
+  (fp_text user "${REFERENCE}"
+    (at 0 -6 0)
+    (layer "F.Silkscreen")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (fp_line
+    (start -8 -8) (end 8 -8)
+    (stroke (width 0.15)) (layer "F.Silkscreen")
+  )
+  (fp_line
+    (start 8 -8) (end 8 8)
+    (stroke (width 0.15)) (layer "F.Silkscreen")
+  )
+  (fp_line
+    (start 8 8) (end -8 8)
+    (stroke (width 0.15)) (layer "F.Silkscreen")
+  )
+  (fp_line
+    (start -8 8) (end -8 -8)
+    (stroke (width 0.15)) (layer "F.Silkscreen")
+  )
+  (fp_line
+    (start -9 -9) (end 9 9)
+    (stroke (width 0.12)) (layer "F.Fab")
+  )
+  (fp_line
+    (start -9 9) (end 9 9)
+    (stroke (width 0.12)) (layer "F.Fab")
+  )
+  (fp_line
+    (start 9 9) (end 9 -9)
+    (stroke (width 0.12)) (layer "F.Fab")
+  )
+  (fp_line
+    (start 9 -9) (end -9 -9)
+    (stroke (width 0.12)) (layer "F.Fab")
+  )
+  (fp_line
+    (start -9 -9) (end -9 9)
+    (stroke (width 0.12)) (layer "F.Fab")
+  )
+  ;; Silkscreen polarity markings
+  (fp_text user "+"
+    (at -3.5 1.5 0)
+    (layer "F.Silkscreen")
+    (effects (font (size 1.5 1.5) (thickness 0.2)))
+  )
+  (fp_text user "-"
+    (at 3.5 1.5 0)
+    (layer "F.Silkscreen")
+    (effects (font (size 1.5 1.5) (thickness 0.2)))
+  )
+  ;; Pad 1: VCC (+) square pad, 4mm hole, 7mm outer
+  (pad "1" thru_hole rect
+    (at -4 0)
+    (size 7 7) (drill 4.0)
+    (layers "*.Cu" "*.Mask")
+    (net 1 "VCC")
+    (pinfunction "VCC")
+  )
+  ;; Pad 2: GND (-) round pad, 4mm hole, 7mm outer
+  (pad "2" thru_hole circle
+    (at 4 0)
+    (size 7 7) (drill 4.0)
+    (layers "*.Cu" "*.Mask")
+    (net 2 "GND")
+    (pinfunction "GND")
+  )
+)

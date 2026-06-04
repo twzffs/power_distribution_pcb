@@ -1,0 +1,108 @@
+(kicad_sch
+  (version 20231120)
+  (generator "eeschema")
+  (uuid 59ea7000-9146-4ac0-ba3b-0c77bac6c4b3)
+  (paper "A4")
+  (title_block
+    (title "Power Distribution Board")
+    (date "2026-06-03")
+    (rev "v1.0")
+    (company "")
+    (comment 1 "XT60 Input → 4x XT30 Output")
+    (comment 2 "Top layer: VCC pour, Bottom layer: GND pour")
+  )
+  (lib_symbols
+    ;; XT60_Male symbol (input)
+    (symbol "power_distribution:XT60_Male"
+      (property "Reference" "J" (at 0 7.62 0) (effects (font (size 1.27 1.27))) )
+      (property "Value" "XT60_Male" (at 0 -7.62 0) (effects (font (size 1.27 1.27))) )
+      (property "Footprint" "power_distribution:XT60_Male" (at 0 -10.16 0) (effects (font (size 1.27 1.27)) hide) )
+      (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide) )
+      (symbol "XT60_Male_0_1"
+        (rectangle (start -5.08 5.08) (end 5.08 -5.08) (stroke (width 0.254)) (fill (type background)))
+        (pin power_in line (at -7.62 2.54 0) (length 2.54) (name "VCC" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+        (pin power_in line (at -7.62 -2.54 0) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+      )
+    )
+    ;; XT30_Female symbol (output)
+    (symbol "power_distribution:XT30_Female"
+      (property "Reference" "J" (at 0 7.62 0) (effects (font (size 1.27 1.27))) )
+      (property "Value" "XT30_Female" (at 0 -7.62 0) (effects (font (size 1.27 1.27))) )
+      (property "Footprint" "power_distribution:XT30_Female" (at 0 -10.16 0) (effects (font (size 1.27 1.27)) hide) )
+      (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide) )
+      (symbol "XT30_Female_0_1"
+        (rectangle (start -5.08 5.08) (end 5.08 -5.08) (stroke (width 0.254)) (fill (type background)))
+        (pin power_out line (at 7.62 2.54 180) (length 2.54) (name "VCC" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+        (pin power_out line (at 7.62 -2.54 180) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+      )
+    )
+  )
+  (junction (at 78.74 63.5) (diameter 0) (color 0 0 0 0) (uuid 01000000-0000-0000-0000-000060000001))
+  (junction (at 78.74 38.1) (diameter 0) (color 0 0 0 0) (uuid 01000000-0000-0000-0000-000060000002))
+  (junction (at 78.74 12.7) (diameter 0) (color 0 0 0 0) (uuid 01000000-0000-0000-0000-000060000003))
+  (junction (at 78.74 -12.7) (diameter 0) (color 0 0 0 0) (uuid 01000000-0000-0000-0000-000060000004))
+  ;; VCC bus junctions
+  (junction (at 114.3 63.5) (diameter 0) (color 0 0 0 0) (uuid 01000000-0000-0000-0000-000060000011))
+  (junction (at 114.3 38.1) (diameter 0) (color 0 0 0 0) (uuid 01000000-0000-0000-0000-000060000012))
+  (junction (at 114.3 12.7) (diameter 0) (color 0 0 0 0) (uuid 01000000-0000-0000-0000-000060000013))
+  (junction (at 114.3 -12.7) (diameter 0) (color 0 0 0 0) (uuid 01000000-0000-0000-0000-000060000014))
+  ;; GND bus junctions
+  (junction (at 78.74 58.42) (diameter 0) (color 0 0 0 0) (uuid 02000000-0000-0000-0000-000060000001))
+  (junction (at 78.74 33.02) (diameter 0) (color 0 0 0 0) (uuid 02000000-0000-0000-0000-000060000002))
+  (junction (at 78.74 7.62) (diameter 0) (color 0 0 0 0) (uuid 02000000-0000-0000-0000-000060000003))
+  (junction (at 78.74 -17.78) (diameter 0) (color 0 0 0 0) (uuid 02000000-0000-0000-0000-000060000004))
+  ;; VCC wire from XT60 to all XT30s
+  (wire (pts (xy 50.8 63.5) (xy 114.3 63.5)) (stroke (width 0) (color 0 0 0 0)) (uuid 10000000-0000-0000-0000-000060000001))
+  (wire (pts (xy 114.3 63.5) (xy 114.3 38.1)) (stroke (width 0) (color 0 0 0 0)) (uuid 10000000-0000-0000-0000-000060000002))
+  (wire (pts (xy 114.3 38.1) (xy 114.3 12.7)) (stroke (width 0) (color 0 0 0 0)) (uuid 10000000-0000-0000-0000-000060000003))
+  (wire (pts (xy 114.3 12.7) (xy 114.3 -12.7)) (stroke (width 0) (color 0 0 0 0)) (uuid 10000000-0000-0000-0000-000060000004))
+  ;; VCC wires to each XT30
+  (wire (pts (xy 114.3 63.5) (xy 134.62 63.5)) (stroke (width 0) (color 0 0 0 0)) (uuid 10000000-0000-0000-0000-000060000011))
+  (wire (pts (xy 114.3 38.1) (xy 134.62 38.1)) (stroke (width 0) (color 0 0 0 0)) (uuid 10000000-0000-0000-0000-000060000012))
+  (wire (pts (xy 114.3 12.7) (xy 134.62 12.7)) (stroke (width 0) (color 0 0 0 0)) (uuid 10000000-0000-0000-0000-000060000013))
+  (wire (pts (xy 114.3 -12.7) (xy 134.62 -12.7)) (stroke (width 0) (color 0 0 0 0)) (uuid 10000000-0000-0000-0000-000060000014))
+  ;; GND wire from XT60 to all XT30s
+  (wire (pts (xy 50.8 58.42) (xy 78.74 58.42)) (stroke (width 0) (color 0 0 0 0)) (uuid 20000000-0000-0000-0000-000060000001))
+  (wire (pts (xy 78.74 58.42) (xy 78.74 33.02)) (stroke (width 0) (color 0 0 0 0)) (uuid 20000000-0000-0000-0000-000060000002))
+  (wire (pts (xy 78.74 33.02) (xy 78.74 7.62)) (stroke (width 0) (color 0 0 0 0)) (uuid 20000000-0000-0000-0000-000060000003))
+  (wire (pts (xy 78.74 7.62) (xy 78.74 -17.78)) (stroke (width 0) (color 0 0 0 0)) (uuid 20000000-0000-0000-0000-000060000004))
+  ;; GND wires to each XT30
+  (wire (pts (xy 78.74 58.42) (xy 134.62 58.42)) (stroke (width 0) (color 0 0 0 0)) (uuid 20000000-0000-0000-0000-000060000011))
+  (wire (pts (xy 78.74 33.02) (xy 134.62 33.02)) (stroke (width 0) (color 0 0 0 0)) (uuid 20000000-0000-0000-0000-000060000012))
+  (wire (pts (xy 78.74 7.62) (xy 134.62 7.62)) (stroke (width 0) (color 0 0 0 0)) (uuid 20000000-0000-0000-0000-000060000013))
+  (wire (pts (xy 78.74 -17.78) (xy 134.62 -17.78)) (stroke (width 0) (color 0 0 0 0)) (uuid 20000000-0000-0000-0000-000060000014))
+  ;; VCC net labels
+  (text "VCC" (at 90 68 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid 30000000-0000-0000-0000-000060000001))
+  ;; GND net labels
+  (text "GND" (at 65 68 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid 30000000-0000-0000-0000-000060000002))
+  ;; Title text
+  (text "Power Distribution Board" (at 80 90 0) (effects (font (size 2.5 2.5) bold)) (uuid 40000000-0000-0000-0000-000060000001))
+  (text "XT60 Input → 4x XT30 Output" (at 80 85 0) (effects (font (size 1.5 1.5))) (uuid 40000000-0000-0000-0000-000060000002))
+  (text "VCC pour: Top Layer | GND pour: Bottom Layer" (at 80 81 0) (effects (font (size 1.5 1.5))) (uuid 40000000-0000-0000-0000-000060000003))
+  ;; Symbols placed
+  ;; J1 - XT60 input
+  (symbol (lib_id "power_distribution:XT60_Male") (at 43.18 60.96 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 50000000-0000-0000-0000-000060000001)
+    (property "Reference" "J1" (at 43.18 70 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "XT60_Male_IN" (at 43.18 50 0) (effects (font (size 1.27 1.27))))
+  )
+  ;; J2 - XT30 output 1
+  (symbol (lib_id "power_distribution:XT30_Female") (at 142.24 60.96 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 50000000-0000-0000-0000-000060000002)
+    (property "Reference" "J2" (at 142.24 70 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "XT30_OUT1" (at 142.24 50 0) (effects (font (size 1.27 1.27))))
+  )
+  ;; J3 - XT30 output 2
+  (symbol (lib_id "power_distribution:XT30_Female") (at 142.24 35.56 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 50000000-0000-0000-0000-000060000003)
+    (property "Reference" "J3" (at 142.24 44 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "XT30_OUT2" (at 142.24 24 0) (effects (font (size 1.27 1.27))))
+  )
+  ;; J4 - XT30 output 3
+  (symbol (lib_id "power_distribution:XT30_Female") (at 142.24 10.16 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 50000000-0000-0000-0000-000060000004)
+    (property "Reference" "J4" (at 142.24 18 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "XT30_OUT3" (at 142.24 -2 0) (effects (font (size 1.27 1.27))))
+  )
+  ;; J5 - XT30 output 4
+  (symbol (lib_id "power_distribution:XT30_Female") (at 142.24 -15.24 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 50000000-0000-0000-0000-000060000005)
+    (property "Reference" "J5" (at 142.24 -8 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "XT30_OUT4" (at 142.24 -28 0) (effects (font (size 1.27 1.27))))
+  )
+)
